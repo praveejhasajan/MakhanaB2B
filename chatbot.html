@@ -6,7 +6,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/image/fevi.png">
   <link rel="shortcut icon" href="/image/fevi.png" type="image/png">
   <link rel="apple-touch-icon" href="/image/fevi.png">
-  <link rel="canonical" href="https://www.makhanabazar.com/chatbot.html">
+  <link rel="canonical" href="https://www.makhanabazar.com/chatbot">
   <title>Makhanaginie - AI Sales Chatbot</title>
   <link rel="stylesheet" href="chatbot.css" />
 
@@ -35,6 +35,35 @@
   }
 }
 </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QVRX031YKP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QVRX031YKP');
+</script>
+<script src="/ga4-tracking.js"></script>
+<meta name="description" content="Ask questions about Makhana (Fox Nuts) export, pricing, bulk supply, and certifications. Get instant answers from Makhanabazar AI assistant.">
+<!-- Google tag (gtag.js) event - delayed navigation helper -->
+<script>
+  // Helper function to delay opening a URL until a gtag event is sent.
+  // Call it in response to an action that should navigate to a URL.
+  function gtagSendEvent(url) {
+    var callback = function () {
+      if (typeof url === 'string') {
+        window.location = url;
+      }
+    };
+    gtag('event', 'conversion_event_outbound_click_1', {
+      'event_callback': callback,
+      'event_timeout': 2000,
+      // <event_parameters>
+    });
+    return false;
+  }
+</script>
+
 </head>
 <body>
   <div id="makhanaginie-chatbot"></div>

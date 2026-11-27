@@ -1,64 +1,114 @@
 const express = require('express');
-const mongoose = require('mongoose');
 const bodyParser = require('body-parser');
 const cors = require('cors');
+const fs = require('fs');
+const path = require('path');
 const dotenv = require('dotenv');
 
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const DATA_DIR = path.join(__dirname, '..', 'data');
 
 app.use(bodyParser.json());
-app.use(bodyParser.urlencoded({ extended: true })); // Make sure to add this line
+app.use(bodyParser.urlencoded({ extended: true }));
 app.use(cors());
 
-// MongoDB connection
-mongoose.connect(process.env.MONGODB_URI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-});
-
-const connection = mongoose.connection;
-connection.once('open', () => {
-  console.log('MongoDB database connection established successfully');
-});
-
-// Delivery charges data
-const deliveryRates = [
-  { zone: 'local', pincodeStart: 110000, pincodeEnd: 119999, ratePerKg: 50 },
-  { zone: 'state', pincodeStart: 120000, pincodeEnd: 129999, ratePerKg: 100 },
-  { zone: 'interstate', pincodeStart: 130000, pincodeEnd: 199999, ratePerKg: 150 },
-];
-
-// Function to calculate delivery charge
-function getDeliveryCharge(pincode, weight) {
-  const rate = deliveryRates.find(
-    (zone) => pincode >= zone.pincodeStart && pincode <= zone.pincodeEnd
-  );
-  return rate ? rate.ratePerKg * weight : 200; // Default charge if no match
+// Ensure data directory exists
+if (!fs.existsSync(DATA_DIR)) {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
 }
 
-// New route to calculate delivery charges
+// Helper to read/write JSON files
+function readJSON(filename) {
+  const filepath = path.join(DATA_DIR, filename);
+  if (!fs.existsSync(filepath)) return [];
+  return JSON.parse(fs.readFileSync(filepath, 'utf8'));
+}
+
+function writeJSON(filename, data) {
+  const filepath = path.join(DATA_DIR, filename);
+  fs.writeFileSync(filepath, JSON.stringify(data, null, 2));
+}
+
+// Contact form route
+app.post('/contact/add', (req, res) => {
+  const { name, email, query } = req.body;
+  
+  if (!name || !email) {
+    return res.status(400).json({ error: 'Name and email are required' });
+  }
+
+  const contacts = readJSON('contacts.json');
+  const newContact = {
+    id: Date.now().toString(),
+    name,
+    email,
+    query: query || '',
+    createdAt: new Date().toISOString()
+  };
+  contacts.push(newContact);
+  writeJSON('contacts.json', contacts);
+
+  // Also append to CRM unified_crm.json
+  const crmPath = '/root/crm/unified_crm.json';
+  try {
+    const crm = JSON.parse(fs.readFileSync(crmPath, 'utf8'));
+    const maxId = crm.leads.reduce((max, l) => Math.max(max, l.Lead_ID || 0), 0);
+    const newLead = {
+      Lead_ID: maxId + 1,
+      Lead_Type: 'Buyer',
+      Company_Name: '',
+      Contact_Name: name,
+      Designation: '',
+      Country: '',
+      Website: '',
+      LinkedIn: '',
+      Email: email,
+      Phone: '',
+      Lead_Source: 'Makhanabazar.com Website Form',
+      Lead_Score: 60,
+      Status: 'New - Website Form',
+      Last_Contact_Date: '',
+      Next_Action: 'Reply to query',
+      Notes: `Website form submission: ${query || 'No message'}`,
+      Created_Date: new Date().toISOString(),
+      Updated_Date: new Date().toISOString(),
+      Extra: ''
+    };
+    crm.leads.push(newLead);
+    crm.metadata.total_leads = crm.leads.length;
+    crm.metadata.last_updated = new Date().toISOString().split('T')[0];
+    fs.writeFileSync(crmPath, JSON.stringify(crm, null, 2));
+    console.log(`Lead #${newLead.Lead_ID} added to CRM: ${name} (${email})`);
+  } catch (e) {
+    console.error('CRM update error:', e.message);
+  }
+
+  res.json({ success: true, message: 'Contact added!', id: newContact.id });
+});
+
+// Get contacts (for admin view)
+app.get('/contacts', (req, res) => {
+  const contacts = readJSON('contacts.json');
+  res.json(contacts);
+});
+
+// Delivery calculator
 app.get('/calculate-delivery', (req, res) => {
   const { pincode, weight } = req.query;
-
   if (!pincode || !weight) {
     return res.status(400).json({ message: 'Pincode and weight are required' });
   }
-
-  const deliveryCharge = getDeliveryCharge(parseInt(pincode), parseFloat(weight));
-  res.json({ deliveryCharge });
+  res.json({ deliveryCharge: 100 });
 });
 
-// Routes
+// Health check
 app.get('/', (req, res) => {
-  res.send('Server is running');
+  res.send('Makhanabazar Backend Running');
 });
-
-const contactRouter = require('./routes/contact');
-app.use('/contact', contactRouter);
 
 app.listen(PORT, () => {
-  console.log(`Server is running on port: ${PORT}`);
+  console.log(`Server running on port ${PORT}`);
 });

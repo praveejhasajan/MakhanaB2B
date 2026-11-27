@@ -160,6 +160,7 @@ select:focus-visible {
   z-index: 1000;
   padding: 0 24px;
   box-sizing: border-box;
+  flex-wrap: nowrap; /* Bootstrap sets wrap; never let the link row spill below the bar */
 }
 
 /* LEFT AREA (logo) */
@@ -306,10 +307,14 @@ select:focus-visible {
 
 
 /* ============================================================
-   MOBILE — slide-in panel (max-width: 768px)
+   MOBILE + SMALL DESKTOP — slide-in panel
+   Activates the hamburger at <= 1180px. The 13 nav links can't fit
+   in one horizontal row below ~1180px, so collapsing to the slide-in
+   panel here prevents the desktop row from overflowing / getting
+   clipped on small laptops and tablets.
    ============================================================ */
 
-@media (max-width: 768px) {
+@media (max-width: 1180px) {
 
   .navbar {
     height: 60px;
@@ -317,8 +322,11 @@ select:focus-visible {
     position: sticky;
     top: 0;
     background: rgba(255, 245, 225, 0.96); /* more opaque on mobile */
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    /* Explicitly kill backdrop-filter on mobile: otherwise .navbar becomes
+       the containing block for the position:fixed slide-in panel and clips it,
+       breaking the hamburger menu. The panel is fixed to the viewport. */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -378,17 +386,17 @@ select:focus-visible {
 
   /* Slide-in panel */
   .navbar-container {
-    display: flex !important;
+    display: none !important;
     flex-direction: column;
     position: fixed;
     top: 0;
     right: 0;
-    height: 100vh;
+    height: 100dvh;
     width: min(78vw, 300px) !important;
     background: linear-gradient(160deg, rgba(255,252,246,0.99), rgba(255,240,214,0.97));
     border-left: 1px solid rgba(210, 180, 120, 0.4);
     box-shadow: -8px 0 24px rgba(43, 26, 8, 0.18);
-    padding: 72px 14px 24px !important;
+    padding: calc(72px + env(safe-area-inset-top, 0px)) 14px 24px !important;
     gap: 8px !important;
     align-items: stretch !important;
     justify-content: flex-start !important;
@@ -403,6 +411,7 @@ select:focus-visible {
 
   /* Open state */
   #check:checked ~ .navbar-container {
+    display: flex !important;
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
@@ -705,9 +714,10 @@ select:focus-visible {
 @media (max-width:768px){
 
   .hero-carousel .hero-slide{
-      height:55vw;
-      min-height:220px;
-      max-height:350px;
+      height:auto;
+      aspect-ratio:16/9;
+      min-height:0;
+      max-height:none;
 
       background-size:cover;
       background-position:center center;
@@ -722,12 +732,13 @@ select:focus-visible {
 @media (max-width:480px){
 
   .hero-carousel .hero-slide{
-      height:65vw;
-      min-height:200px;
-      max-height:280px;
+      height:auto;
+      aspect-ratio:16/9;
+      min-height:0;
+      max-height:none;
 
       background-size:cover;
-      background-position:center top;
+      background-position:center center;
   }
 }
 
@@ -1136,6 +1147,18 @@ select:focus-visible {
     transform: scale(1.08);
 }
 
+/* Per-product full view with slight zoom — applied only to selected products */
+.category-card.cat-full img {
+    object-fit: contain;
+    height: 240px;
+    background: #faf7f0;
+    transform: scale(1.08);
+    transform-origin: center;
+}
+.category-card.cat-full:hover img {
+    transform: scale(1.12);
+}
+
 /* Title */
 .category-card h3 {
     font-size: 1.35rem;
@@ -1159,6 +1182,36 @@ select:focus-visible {
     color: #333;
     margin-bottom: 15px;
     font-weight: 600;
+}
+
+/* Vrat Special card highlight */
+.vrat-card {
+    border: 2px solid #C8952C;
+    box-shadow: 0 10px 35px rgba(200,149,44,0.18);
+}
+.vrat-card:hover {
+    box-shadow: 0 22px 55px rgba(200,149,44,0.30);
+}
+.vrat-card img {
+    height: auto;
+    object-fit: contain;
+    background: #f7f7f2;
+}
+.vrat-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    background: linear-gradient(135deg,#1B4332,#2D6A4F);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 30px;
+    box-shadow: 0 4px 14px rgba(27,67,50,0.35);
+    border: 1px solid rgba(200,149,44,0.6);
 }
 
 /* BUY BUTTON (EXPORT STYLE) */
@@ -1944,9 +1997,9 @@ select:focus-visible {
     min-width: 122px;
     justify-content: center;
   }
-  .owl-nav { display:flex !important; justify-content:center; gap: 10px; margin-top: 12px; }
-  .owl-nav button { background: #d4a24f; color: #fff; border-radius: 6px; padding: 8px 12px; border: none; }
-  .owl-nav button:hover { background: #c19045; }
+  .blog-carousel .owl-nav { display:flex !important; justify-content:center; gap: 10px; margin-top: 12px; }
+  .blog-carousel .owl-nav button { background: #d4a24f; color: #fff; border-radius: 6px; padding: 8px 12px; border: none; }
+  .blog-carousel .owl-nav button:hover { background: #c19045; }
 }
 
 /* Reduced motion */
@@ -2289,6 +2342,9 @@ select:focus-visible {
 @media (max-width: 768px) {
     .premium-footer-container {
         gap: 30px;
+        grid-template-columns: 1fr !important;
+        word-break: break-word;
+        overflow-wrap: break-word;
     }
     .footer-section h3,
     .footer-social {
@@ -2297,6 +2353,11 @@ select:focus-visible {
     .footer-social a {
         display: inline-block;
         margin: 8px;
+    }
+    .premium-footer a,
+    .premium-footer p {
+        word-break: break-word;
+        overflow-wrap: break-word;
     }
 }
 
@@ -3204,9 +3265,9 @@ ul {
 
 .email-float-button {
     position: fixed;
-    bottom: 90px; /* adjust if you already have a WhatsApp button */
+    bottom: 94px; /* stacked cleanly above the WhatsApp FAB (58px) on the homepage */
     right: 20px;
-    z-index: 99999;
+    z-index: 10004;
     background-color: white;
     border-radius: 50%;
     padding: 8px;
@@ -3222,6 +3283,12 @@ ul {
 .email-float-button:hover {
     transform: scale(1.1);
   }
+
+/* On pages with a mobile sticky CTA bar, whatsapp.js lifts the WhatsApp FAB to
+   bottom:84px, so raise the email button above it to avoid overlap. */
+@media (max-width: 768px) {
+  body.has-sticky-cta .email-float-button { bottom: 150px; right: 14px; }
+}
 
 .whatsapp-float-button {
   position: fixed;

@@ -18,7 +18,7 @@ $('.blog-carousel').owlCarousel({
       items: 1,
       loop: true,
       autoplay: true,
-      autoplayTimeout: 5000,
+      autoplayTimeout: 10000,
       smartSpeed: 1000,
       animateOut: 'fadeOut',
       animateIn: 'fadeIn',

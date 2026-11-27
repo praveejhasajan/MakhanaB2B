@@ -20,6 +20,8 @@
     RewriteRule ^private-label-makhana-usa$ /private-label-makhana-usa.html [L,R=301]
     RewriteRule ^private-label-makhana-uk$ /private-label-makhana-uk.html [L,R=301]
     RewriteRule ^private-label-makhana-uae$ /private-label-makhana-uae.html [L,R=301]
+    RewriteRule ^makhana-exporter-in-russia$ /makhana-exporter-in-russia.html [L,R=301]
+    RewriteRule ^private-label-makhana-russia$ /makhana-exporter-in-russia [L,R=301]
     RewriteRule ^MakhanaBoard$ /MakhanaBoard.html [L,R=301]
 </IfModule>
 
