@@ -51,12 +51,21 @@
       ".whatsapp-button img{width:30px;height:30px;border-radius:50%;}" +
       ".whatsapp-button:hover{transform:translateY(-2px) scale(1.04);filter:brightness(1.03);box-shadow:0 14px 28px rgba(18,92,46,0.42);}" +
       ".whatsapp-button:focus-visible{outline:3px solid rgba(37,211,102,0.42);outline-offset:2px;}" +
-      "@media (max-width:768px){.whatsapp-button{width:52px;height:52px;right:14px;bottom:14px}.whatsapp-button img{width:27px;height:27px}}";
+      "/* When a page has its own bottom sticky CTA bar (country / private-label pages)," +
+      "   lift the floating button above it on mobile so they don't overlap. */" +
+      "@media (max-width:768px){body.has-sticky-cta .whatsapp-button{width:52px;height:52px;right:14px;bottom:84px}.whatsapp-button img{width:27px;height:27px}}" +
+      "@media (min-width:769px){.mobile-sticky-cta{display:none !important}}";
     document.head.appendChild(style);
   }
 
   function ensureButton() {
     if (document.querySelector(".whatsapp-button")) return;
+    // If the page has its own bottom sticky CTA bar (country / private-label pages),
+    // mark the body so the floating button lifts above it on mobile (no overlap),
+    // but STILL show the floating button on desktop where the bar is hidden.
+    if (document.querySelector(".mobile-sticky-cta")) {
+      document.body.classList.add("has-sticky-cta");
+    }
     document.querySelectorAll(".sticky-whatsapp, .whatsapp-float-button").forEach((button) => button.remove());
 
     const message = getMessage();

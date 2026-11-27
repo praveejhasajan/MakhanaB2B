@@ -1,0 +1,16 @@
+[
+  {
+    "id": "1785949736844",
+    "name": "Test Contact",
+    "email": "testcontact@example.com",
+    "query": "Test message",
+    "createdAt": "2026-08-05T17:08:56.844Z"
+  },
+  {
+    "id": "1789709004736",
+    "name": "t",
+    "email": "t@t.com",
+    "query": "x",
+    "createdAt": "2026-09-18T05:23:24.736Z"
+  }
+]

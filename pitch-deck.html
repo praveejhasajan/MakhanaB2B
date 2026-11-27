@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krishipurna Organic — Pitch Deck</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --card: #111118;
+    --card2: #16161f;
+    --border: #1e1e2e;
+    --text: #e4e4ef;
+    --text2: #8888a0;
+    --accent: #c8a84e;
+    --accent2: #e8c860;
+    --green: #4ec860;
+    --red: #e84e4e;
+    --blue: #4e88e8;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  .deck {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 100vh;
+  }
+
+  .slide {
+    min-width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 100px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -30%;
+    width: 80%;
+    height: 200%;
+    background: radial-gradient(ellipse, rgba(200,168,78,0.03) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .slide-number {
+    position: absolute;
+    bottom: 30px;
+    right: 40px;
+    font-size: 13px;
+    color: var(--text2);
+    font-weight: 500;
+  }
+
+  .slide-tagline {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--accent);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  h1 {
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, var(--text) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  h2 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 32px;
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .subtitle {
+    font-size: 22px;
+    color: var(--text2);
+    font-weight: 300;
+    margin-bottom: 40px;
+  }
+
+  .contact-row {
+    display: flex;
+    gap: 30px;
+    font-size: 15px;
+    color: var(--text2);
+  }
+
+  .contact-row span { color: var(--text); }
+
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(200,168,78,0.08), rgba(200,168,78,0.02));
+    border: 1px solid rgba(200,168,78,0.2);
+    border-radius: 16px;
+    padding: 30px 40px;
+    margin: 20px 0;
+    max-width: 700px;
+  }
+
+  .highlight-box p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    max-width: 900px;
+    width: 100%;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    max-width: 900px;
+    width: 100%;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    transition: border-color 0.2s;
+  }
+
+  .card:hover { border-color: rgba(200,168,78,0.3); }
+
+  .card .icon { font-size: 28px; margin-bottom: 12px; }
+
+  .card h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .card p {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.5;
+  }
+
+  .stat-card {
+    text-align: center;
+    padding: 28px 20px;
+  }
+
+  .stat-card .number {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .stat-card .label {
+    font-size: 14px;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .big-statement {
+    font-size: 28px;
+    font-weight: 300;
+    text-align: center;
+    max-width: 750px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  .big-statement strong {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  ul.bullets {
+    list-style: none;
+    max-width: 700px;
+    width: 100%;
+  }
+
+  ul.bullets li {
+    padding: 10px 0 10px 30px;
+    position: relative;
+    font-size: 17px;
+    line-height: 1.5;
+    border-bottom: 1px solid var(--border);
+  }
+
+  ul.bullets li:last-child { border-bottom: none; }
+
+  ul.bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 18px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  table {
+    width: 100%;
+    max-width: 850px;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  table th {
+    background: var(--card);
+    color: var(--accent);
+    font-weight: 600;
+    text-align: left;
+    padding: 14px 18px;
+    border-bottom: 2px solid var(--accent);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  table td {
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  table tr:hover td { background: rgba(200,168,78,0.03); }
+
+  .check { color: var(--green); font-weight: 700; }
+  .cross { color: var(--red); }
+  .na { color: var(--text2); }
+
+  .phase-card {
+    border-left: 3px solid var(--accent);
+    padding: 20px 24px;
+    background: var(--card);
+    border-radius: 0 12px 12px 0;
+    margin-bottom: 16px;
+  }
+
+  .phase-card h4 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--accent);
+  }
+
+  .phase-card .revenue {
+    font-size: 14px;
+    color: var(--green);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .phase-card ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .phase-card ul li {
+    font-size: 14px;
+    color: var(--text2);
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .phase-card ul li::before {
+    content: '>';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 12px;
+  }
+
+  .ask-box {
+    background: linear-gradient(135deg, rgba(200,168,78,0.12), rgba(200,168,78,0.04));
+    border: 2px solid var(--accent);
+    border-radius: 20px;
+    padding: 40px 50px;
+    max-width: 700px;
+    text-align: center;
+  }
+
+  .ask-box .amount {
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .ask-box .round-type {
+    font-size: 16px;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+  }
+
+  .funds-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    text-align: left;
+    margin-top: 20px;
+  }
+
+  .funds-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 10px;
+  }
+
+  .funds-item .pct {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .nav-hint {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    color: var(--text2);
+    opacity: 0.5;
+    z-index: 100;
+  }
+
+  .arrow-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    transition: all 0.2s;
+  }
+
+  .arrow-nav:hover {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+  }
+
+  .arrow-nav.prev { left: 20px; }
+  .arrow-nav.next { right: 20px; }
+
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: var(--accent);
+    z-index: 100;
+    transition: width 0.5s ease;
+  }
+
+  .makhana-pattern {
+    position: absolute;
+    opacity: 0.02;
+    font-size: 300px;
+    bottom: -80px;
+    right: -40px;
+    pointer-events: none;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 3px;
+  }
+
+  .tag-green { background: rgba(78,200,96,0.15); color: var(--green); }
+  .tag-gold { background: rgba(200,168,78,0.15); color: var(--accent); }
+  .tag-blue { background: rgba(78,136,232,0.15); color: var(--blue); }
+
+  .investor-type-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    max-width: 800px;
+    width: 100%;
+  }
+
+  .investor-type-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+  }
+
+  .investor-type-card .emoji { font-size: 24px; margin-bottom: 8px; }
+  .investor-type-card h5 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .investor-type-card p { font-size: 12px; color: var(--text2); }
+
+  @media (max-width: 768px) {
+    body { overflow-x: auto; }
+    .deck { display: block; transform: none !important; }
+    .slide { min-height: auto; height: auto; padding: 40px 20px; page-break-after: always; }
+    .arrow-nav, .nav-hint, .progress-bar { display: none; }
+    .slide-number { position: static; text-align: center; margin-top: 20px; }
+  }
+
+  @media print {
+    body { overflow: auto; }
+    .deck { display: block; }
+    .slide { page-break-after: always; min-height: 100vh; }
+    .arrow-nav, .nav-hint, .progress-bar { display: none; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QVRX031YKP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QVRX031YKP');
+</script>
+<script src="/ga4-tracking.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Makhanabazar - Business Profile & Investment Opportunity",
+  "author": {
+    "@type": "Organization",
+    "name": "Makhanabazar"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Makhanabazar",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.makhanabazar.com/image/logo.png"
+    }
+  },
+  "datePublished": "2026-06-25",
+  "dateModified": "2026-06-25",
+  "description": "Makhanabazar pitch deck - Premium Indian Makhana exporter with global supply chain."
+}
+</script>
+<link rel="canonical" href="https://www.makhanabazar.com/pitch-deck">
+<meta name="description" content="Makhanabazar business profile and investment opportunity - Premium Indian Makhana exporter with global supply chain.">
+<!-- Google tag (gtag.js) event - delayed navigation helper -->
+<script>
+  // Helper function to delay opening a URL until a gtag event is sent.
+  // Call it in response to an action that should navigate to a URL.
+  function gtagSendEvent(url) {
+    var callback = function () {
+      if (typeof url === 'string') {
+        window.location = url;
+      }
+    };
+    gtag('event', 'conversion_event_outbound_click_1', {
+      'event_callback': callback,
+      'event_timeout': 2000,
+      // <event_parameters>
+    });
+    return false;
+  }
+</script>
+
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<button class="arrow-nav prev" onclick="prevSlide()">&#8592;</button>
+<button class="arrow-nav next" onclick="nextSlide()">&#8594;</button>
+
+<div class="deck" id="deck">
+
+  <!-- SLIDE 1: TITLE -->
+  <div class="slide">
+    <div class="makhana-pattern">&#127793;</div>
+    <div class="slide-tagline">Investor Pitch Deck</div>
+    <h1>Krishipurna Organic Pvt Ltd</h1>
+    <p class="subtitle">Premium Indian Makhana — From Bihar's Farms to the World's Tables</p>
+    <div class="contact-row">
+      <span>Praveen Jha</span> &mdash; Founder & CEO &middot;
+      <span>export@makhanabazar.com</span> &middot;
+      <span>+91-9211959766</span> &middot;
+      <span>makhanabazar.com</span>
+    </div>
+    <div class="slide-number">1 / 12</div>
+  </div>
+
+  <!-- SLIDE 2: THE PROBLEM -->
+  <div class="slide">
+    <div class="slide-tagline">The Problem</div>
+    <h2>The world wants healthy snacks.<br>Supply can't keep up.</h2>
+    <ul class="bullets">
+      <li>Global healthy snack market: <strong>$384B by 2025</strong> (CAGR 5.2%)</li>
+      <li>Consumers demand: plant-based, clean-label, functional, sustainable</li>
+      <li>Makhana checks every box — but global supply is fragmented</li>
+      <li>80% of Makhana is consumed domestically in India; export infrastructure is weak</li>
+      <li>International buyers struggle to find reliable, certified, large-scale suppliers</li>
+    </ul>
+    <div class="highlight-box" style="margin-top:24px;">
+      <p><strong>Gap:</strong> No dominant branded Makhana exporter from India exists today.</p>
+    </div>
+    <div class="slide-number">2 / 12</div>
+  </div>
+
+  <!-- SLIDE 3: THE SOLUTION -->
+  <div class="slide">
+    <div class="slide-tagline">The Solution</div>
+    <h2>The World's Most Reliable<br>Makhana Supplier</h2>
+    <div class="grid-3">
+      <div class="card">
+        <div class="icon">&#127807;</div>
+        <h4>Farm Direct</h4>
+        <p>Direct partnerships with farmer cooperatives in Bihar's Mithilanchal region</p>
+      </div>
+      <div class="card">
+        <div class="icon">&#9881;</div>
+        <h4>In-House Processing</h4>
+        <p>Cleaning, grading, heat-popping, and quality control under one roof</p>
+      </div>
+      <div class="card">
+        <div class="icon">&#128230;</div>
+        <h4>Export Ready</h4>
+        <p>HACCP, ISO, FSSAI certified. Container-load capable. 12+ month shelf life.</p>
+      </div>
+      <div class="card">
+        <div class="icon">&#127760;</div>
+        <h4>Global Reach</h4>
+        <p>Bulk export + private-label manufacturing for international brands</p>
+      </div>
+      <div class="card">
+        <div class="icon">&#128200;</div>
+        <h4>Competitive Pricing</h4>
+        <p>Source-advantage cost structure. Lower than Chinese/Thai competitors.</p>
+      </div>
+      <div class="card">
+        <div class="icon">&#128065;</div>
+        <h4>Full Traceability</h4>
+        <p>From farm to container. Complete supply chain transparency.</p>
+      </div>
+    </div>
+    <div class="highlight-box" style="margin-top:28px;">
+      <p>We are the bridge between Bihar's Makhana farmers and the world's health-conscious consumers.</p>
+    </div>
+    <div class="slide-number">3 / 12</div>
+  </div>
+
+  <!-- SLIDE 4: PRODUCT -->
+  <div class="slide">
+    <div class="slide-tagline">Product</div>
+    <h2>Premium Makhana (Fox Nuts)<br>Nature's Perfect Snack</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h4>Whole Makhana</h4>
+        <p>Heat-popped, ready-to-eat or ingredient grade</p>
+        <div style="margin-top:10px;">
+          <span class="tag tag-gold">Lava (Premium)</span>
+          <span class="tag tag-blue">Murra (Standard)</span>
+          <span class="tag tag-green">Plain</span>
+        </div>
+      </div>
+      <div class="card">
+        <h4>Flavored Makhana</h4>
+        <p>Roasted with natural seasonings per client specification</p>
+      </div>
+      <div class="card">
+        <h4>Private Label</h4>
+        <p>Full custom packaging and branding service for retail chains</p>
+      </div>
+      <div class="card">
+        <h4>Raw Seeds</h4>
+        <p>For industrial processing and food manufacturers</p>
+      </div>
+    </div>
+    <div style="margin-top:30px; text-align:center;">
+      <span class="tag tag-green">10%+ Protein</span>
+      <span class="tag tag-green">High Magnesium</span>
+      <span class="tag tag-green">Low GI</span>
+      <span class="tag tag-green">Gluten-Free</span>
+      <span class="tag tag-green">Vegan</span>
+      <span class="tag tag-green">Keto</span>
+      <span class="tag tag-gold">12+ Month Shelf Life</span>
+      <span class="tag tag-blue">HACCP / ISO / FSSAI</span>
+    </div>
+    <div class="slide-number">4 / 12</div>
+  </div>
+
+  <!-- SLIDE 5: MARKET OPPORTUNITY -->
+  <div class="slide">
+    <div class="slide-tagline">Market Opportunity</div>
+    <h2>$384B Healthy Snack Market</h2>
+    <div class="grid-3">
+      <div class="card stat-card">
+        <span class="number">$384B</span>
+        <span class="label">Global Market by 2025</span>
+      </div>
+      <div class="card stat-card">
+        <span class="number">8.7%</span>
+        <span class="label">Plant-Based CAGR</span>
+      </div>
+      <div class="card stat-card">
+        <span class="number">+300%</span>
+        <span class="label">Makhana Google Trends</span>
+      </div>
+    </div>
+    <div style="margin-top:30px;">
+      <table>
+        <tr>
+          <th>Market</th>
+          <th>Size</th>
+          <th>Status</th>
+        </tr>
+        <tr>
+          <td>TAM (Global Makhana Export)</td>
+          <td>$500M+</td>
+          <td><span class="tag tag-green">Open</span></td>
+        </tr>
+        <tr>
+          <td>SAM (Certified, Export-Quality)</td>
+          <td>$150M</td>
+          <td><span class="tag tag-gold">Targeting</span></td>
+        </tr>
+        <tr>
+          <td>SOM (Year 1-3)</td>
+          <td>$5-10M</td>
+          <td><span class="tag tag-blue">Achievable</span></td>
+        </tr>
+      </table>
+    </div>
+    <div style="margin-top:20px; text-align:center;">
+      <span class="tag tag-green">USA</span>
+      <span class="tag tag-green">UK</span>
+      <span class="tag tag-green">EU</span>
+      <span class="tag tag-green">UAE</span>
+      <span class="tag tag-green">Australia</span>
+      <span class="tag tag-green">Canada</span>
+      <span class="tag tag-green">Singapore</span>
+    </div>
+    <div class="slide-number">5 / 12</div>
+  </div>
+
+  <!-- SLIDE 6: TRACTION -->
+  <div class="slide">
+    <div class="slide-tagline">Traction</div>
+    <h2>Pre-Revenue Stage<br>Building the Pipeline</h2>
+    <div class="grid-2">
+      <div class="card stat-card">
+        <span class="number">62</span>
+        <span class="label">Qualified Buyer Leads</span>
+      </div>
+      <div class="card stat-card">
+        <span class="number">35</span>
+        <span class="label">Outreach Emails Sent</span>
+      </div>
+      <div class="card stat-card">
+        <span class="number">21</span>
+        <span class="label">Country Pages Live</span>
+      </div>
+      <div class="card stat-card">
+        <span class="number">3</span>
+        <span class="label">Certifications (HACCP/ISO/FSSAI)</span>
+      </div>
+    </div>
+    <div class="highlight-box" style="margin-top:24px;">
+      <p><strong>Current status:</strong> Pre-revenue. Actively building buyer pipeline. Target companies include Snyder's-Lance, Nature's Path, Sprouts, Whole Foods, Holland & Barrett, Savola Group, Gate Gourmet, Biona Organic, Rapunzel, and 25+ more.</p>
+    </div>
+    <div class="highlight-box" style="margin-top:12px; border-color: rgba(78,136,232,0.3);">
+      <p><strong>Monthly burn:</strong> ~Rs. 3,000-5,000 (UPI operations). Lean team, founder-led. Capital efficient.</p>
+    </div>
+    <div class="slide-number">6 / 12</div>
+  </div>
+
+  <!-- SLIDE 7: BUSINESS MODEL -->
+  <div class="slide">
+    <div class="slide-tagline">Business Model</div>
+    <h2>B2B Export + Private Label<br>High-Margin Recurring Revenue</h2>
+    <div class="grid-3">
+      <div class="card stat-card">
+        <span class="number">70%</span>
+        <span class="label">Bulk Export</span>
+      </div>
+      <div class="card stat-card">
+        <span class="number">25%</span>
+        <span class="label">Private Label</span>
+      </div>
+      <div class="card stat-card">
+        <span class="number">5%</span>
+        <span class="label">D2C (Future)</span>
+      </div>
+    </div>
+    <div style="margin-top:30px;">
+      <table>
+        <tr>
+          <th>Metric</th>
+          <th>Value</th>
+        </tr>
+        <tr>
+          <td>FOB Price</td>
+          <td>Contact for pricing</td>
+        </tr>
+        <tr>
+          <td>Gross Margin</td>
+          <td>40-60%</td>
+        </tr>
+        <tr>
+          <td>Container Load (20 MT)</td>
+          <td>$160K-$300K per shipment</td>
+        </tr>
+        <tr>
+          <td>Customer LTV</td>
+          <td>$50K-$500K/year (recurring)</td>
+        </tr>
+        <tr>
+          <td>Sales Cycle</td>
+          <td>2-4 months (sample &rarr; trial &rarr; recurring)</td>
+        </tr>
+      </table>
+    </div>
+    <div class="highlight-box" style="margin-top:16px; border-color: rgba(78,200,96,0.3);">
+      <p><strong>Why investors win:</strong> Once a buyer is onboarded, orders are recurring (quarterly container loads). Low churn in B2B food supply. High switching cost for buyers.</p>
+    </div>
+    <div class="slide-number">7 / 12</div>
+  </div>
+
+  <!-- SLIDE 8: COMPETITIVE LANDSCAPE -->
+  <div class="slide">
+    <div class="slide-tagline">Competitive Advantage</div>
+    <h2>Why We Win</h2>
+    <table>
+      <tr>
+        <th>Factor</th>
+        <th>Krishipurna</th>
+        <th>Chinese Exporters</th>
+        <th>Other Indian</th>
+      </tr>
+      <tr>
+        <td>Source (Bihar)</td>
+        <td><span class="check">Yes (origin)</span></td>
+        <td><span class="cross">No (Yunnan)</span></td>
+        <td><span class="na">Sometimes</span></td>
+      </tr>
+      <tr>
+        <td>Certifications</td>
+        <td><span class="check">HACCP/ISO/FSSAI</span></td>
+        <td><span class="na">Variable</span></td>
+        <td><span class="cross">Rare</span></td>
+      </tr>
+      <tr>
+        <td>Private Label</td>
+        <td><span class="check">Full service</span></td>
+        <td><span class="cross">Limited</span></td>
+        <td><span class="cross">No</span></td>
+      </tr>
+      <tr>
+        <td>Farmer Direct</td>
+        <td><span class="check">Yes</span></td>
+        <td><span class="cross">No</span></td>
+        <td><span class="na">Sometimes</span></td>
+      </tr>
+      <tr>
+        <td>Traceability</td>
+        <td><span class="check">Full</span></td>
+        <td><span class="cross">None</span></td>
+        <td><span class="na">Limited</span></td>
+      </tr>
+      <tr>
+        <td>Price</td>
+        <td><span class="check">Competitive</span></td>
+        <td><span class="na">Low (quality issues)</span></td>
+        <td><span class="cross">Higher</span></td>
+      </tr>
+    </table>
+    <div class="highlight-box" style="margin-top:20px;">
+      <p><strong>Moat:</strong> Location + certifications + farmer network + export expertise = hard to replicate</p>
+    </div>
+    <div class="slide-number">8 / 12</div>
+  </div>
+
+  <!-- SLIDE 9: GROWTH STRATEGY -->
+  <div class="slide">
+    <div class="slide-tagline">Growth Strategy</div>
+    <h2>3-Year Roadmap</h2>
+    <div style="max-width:800px; width:100%;">
+      <div class="phase-card">
+        <h4>Year 1 &mdash; Launch</h4>
+        <div class="revenue">Target: Rs. 15-25L revenue ($20K-$35K)</div>
+        <ul>
+          <li>Close first 3-5 paying export contracts</li>
+          <li>Ship first container loads</li>
+          <li>Attend Gulfood Dubai trade show</li>
+          <li>Hire export manager + sales lead</li>
+        </ul>
+      </div>
+      <div class="phase-card">
+        <h4>Year 2 &mdash; Scale</h4>
+        <div class="revenue">Target: Rs. 50L-1Cr revenue ($70K-$140K)</div>
+        <ul>
+          <li>10-15 active recurring buyers</li>
+          <li>Expand processing capacity 2x</li>
+          <li>2-3 private-label partnerships</li>
+          <li>Enter 3-4 new export markets</li>
+        </ul>
+      </div>
+      <div class="phase-card">
+        <h4>Year 3 &mdash; Grow</h4>
+        <div class="revenue">Target: Rs. 2-3Cr revenue ($280K-$420K)</div>
+        <ul>
+          <li>25+ active buyers across 8+ countries</li>
+          <li>Cold storage + automated grading</li>
+          <li>Launch D2C brand in India</li>
+          <li>Consider Series A / strategic investment</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-number">9 / 12</div>
+  </div>
+
+  <!-- SLIDE 10: FINANCIAL PROJECTIONS -->
+  <div class="slide">
+    <div class="slide-tagline">Financial Projections</div>
+    <h2>3-Year Summary (Conservative)</h2>
+    <table>
+      <tr>
+        <th>Metric</th>
+        <th>Year 1</th>
+        <th>Year 2</th>
+        <th>Year 3</th>
+      </tr>
+      <tr>
+        <td>Revenue</td>
+        <td><strong style="color:var(--accent)">Rs. 20L</strong><br><span style="font-size:12px;color:var(--text2)">($28K)</span></td>
+        <td><strong style="color:var(--accent)">Rs. 75L</strong><br><span style="font-size:12px;color:var(--text2)">($100K)</span></td>
+        <td><strong style="color:var(--accent)">Rs. 2.5Cr</strong><br><span style="font-size:12px;color:var(--text2)">($340K)</span></td>
+      </tr>
+      <tr>
+        <td>Gross Margin</td>
+        <td>35%</td>
+        <td>40%</td>
+        <td>45%</td>
+      </tr>
+      <tr>
+        <td>EBITDA</td>
+        <td>-Rs. 5L</td>
+        <td>Rs. 8L</td>
+        <td>Rs. 50L</td>
+      </tr>
+      <tr>
+        <td>Export Volume</td>
+        <td>20 MT</td>
+        <td>60 MT</td>
+        <td>150 MT</td>
+      </tr>
+      <tr>
+        <td>Active Buyers</td>
+        <td>5</td>
+        <td>15</td>
+        <td>30</td>
+      </tr>
+      <tr>
+        <td>Team Size</td>
+        <td>4</td>
+        <td>8</td>
+        <td>15</td>
+      </tr>
+    </table>
+    <div class="highlight-box" style="margin-top:20px;">
+      <p><strong>Current state:</strong> Pre-revenue. Lean operations (~Rs. 3-5K/month burn). <strong>With Rs. 25L seed:</strong> First container shipments, trade show presence, key hires. Break-even by Month 14.</p>
+    </div>
+    <div class="slide-number">10 / 12</div>
+  </div>
+
+  <!-- SLIDE 11: THE TEAM -->
+  <div class="slide">
+    <div class="slide-tagline">The Team</div>
+    <h2>Built to Execute</h2>
+    <div class="grid-2">
+      <div class="card" style="border-left:3px solid var(--accent);">
+        <h4>Praveen Jha &mdash; Founder & CEO</h4>
+        <p>Deep expertise in Makhana sourcing, processing, and export. Built farmer network across Bihar's Makhana belt. Hands-on operations management. International buyer relationships.</p>
+      </div>
+      <div class="card">
+        <h4>Planned Key Hires</h4>
+        <p>
+          <strong>CFO / Finance Lead</strong> &mdash; Financial planning, investor relations<br>
+          <strong>Export Manager</strong> &mdash; Trade compliance, logistics<br>
+          <strong>Sales Lead</strong> &mdash; B2B sales, trade shows<br>
+          <strong>Quality Head</strong> &mdash; Certifications, QC
+        </p>
+      </div>
+    </div>
+    <div style="margin-top:30px;">
+      <h3 style="text-align:center; margin-bottom:20px;">Target Investor Profile</h3>
+      <div class="investor-type-grid">
+        <div class="investor-type-card">
+          <div class="emoji">&#127859;</div>
+          <h5>Food & Beverage</h5>
+          <p>F&B focused funds</p>
+        </div>
+        <div class="investor-type-card">
+          <div class="emoji">&#127807;</div>
+          <h5>Agri-Business</h5>
+          <p>Agri-export experience</p>
+        </div>
+        <div class="investor-type-card">
+          <div class="emoji">&#127757;</div>
+          <h5>India Focus</h5>
+          <p>India market expertise</p>
+        </div>
+        <div class="investor-type-card">
+          <div class="emoji">&#128176;</div>
+          <h5>Strategic Value</h5>
+          <p>Distribution connections</p>
+        </div>
+        <div class="investor-type-card">
+          <div class="emoji">&#128200;</div>
+          <h5>Rs. 25L-50L</h5>
+          <p>Check size fit</p>
+        </div>
+        <div class="investor-type-card">
+          <div class="emoji">&#128337;</div>
+          <h5>Patient Capital</h5>
+          <p>3-5 year horizon</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-number">11 / 12</div>
+  </div>
+
+  <!-- SLIDE 12: THE ASK -->
+  <div class="slide">
+    <div class="slide-tagline">The Ask</div>
+    <h2>Let's Build Together</h2>
+    <div class="ask-box">
+      <div class="amount">Rs. 25L &mdash; Rs. 50L</div>
+      <div class="round-type">Seed / Angel Round</div>
+      <div class="funds-grid">
+        <div class="funds-item">
+          <span>First Container Shipments</span>
+          <span class="pct">30%</span>
+        </div>
+        <div class="funds-item">
+          <span>Sales & Marketing</span>
+          <span class="pct">25%</span>
+        </div>
+        <div class="funds-item">
+          <span>Key Hires (Export, Sales)</span>
+          <span class="pct">25%</span>
+        </div>
+        <div class="funds-item">
+          <span>Working Capital Buffer</span>
+          <span class="pct">20%</span>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:20px; text-align:center;">
+      <p style="font-size:14px; color:var(--text2); margin-bottom:8px;">Milestone: First export revenue within 6 months of funding</p>
+    </div>
+    <div style="margin-top:20px; text-align:center;">
+      <p style="font-size:16px; color:var(--text2); margin-bottom:8px;">What we offer</p>
+      <span class="tag tag-gold">Equity Stake</span>
+      <span class="tag tag-gold">Board Observer</span>
+      <span class="tag tag-gold">Quarterly Updates</span>
+      <span class="tag tag-gold">Strategic Network</span>
+    </div>
+    <div style="margin-top:30px; text-align:center;">
+      <p style="font-size:20px; font-weight:600;">Praveen Jha</p>
+      <p style="color:var(--text2);">export@makhanabazar.com &middot; +91-9211959766</p>
+      <p style="color:var(--accent); margin-top:4px;">www.makhanabazar.com</p>
+    </div>
+    <div class="slide-number">12 / 12</div>
+  </div>
+
+</div>
+
+<div class="nav-hint">Use arrow keys or click arrows to navigate</div>
+
+<script>
+  let currentSlide = 0;
+  const totalSlides = 12;
+  const deck = document.getElementById('deck');
+  const progressBar = document.getElementById('progressBar');
+
+  function updateSlide() {
+    deck.style.transform = `translateX(-${currentSlide * 100}vw)`;
+    progressBar.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+  }
+
+  function nextSlide() {
+    if (currentSlide < totalSlides - 1) {
+      currentSlide++;
+      updateSlide();
+    }
+  }
+
+  function prevSlide() {
+    if (currentSlide > 0) {
+      currentSlide--;
+      updateSlide();
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+    if (e.key === 'Home') { e.preventDefault(); currentSlide = 0; updateSlide(); }
+    if (e.key === 'End') { e.preventDefault(); currentSlide = totalSlides - 1; updateSlide(); }
+  });
+
+  // Touch support
+  let touchStartX = 0;
+  document.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; });
+  document.addEventListener('touchend', (e) => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) nextSlide();
+      else prevSlide();
+    }
+  });
+
+  updateSlide();
+</script>
+
+  <div id="makhanaginie-chatbot"></div>
+  <script src="/chatbot.js"></script>
+</body>
+</html>

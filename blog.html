@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<style>
+.email-float-button{position:fixed;bottom:94px;right:20px;z-index:10004;background:#fff;border-radius:50%;padding:8px;box-shadow:0 4px 12px rgba(0,0,0,.3);transition:transform .2s ease;line-height:0}
+.email-float-button img{width:40px;height:40px}
+.email-float-button:hover{transform:scale(1.1)}
+@media (max-width:768px){.email-float-button{bottom:86px;right:14px}}
+</style>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" sizes="32x32" href="/image/fevi.png">
@@ -12,7 +18,7 @@
   <meta name="theme-color" content="#f59e0b">
   <meta name="author" content="Krishipurna Organic Pvt. Ltd.">
   <meta name="robots" content="index,follow,max-image-preview:large">
-  <link rel="canonical" href="https://www.makhanabazar.com/blog.html">
+  <link rel="canonical" href="https://www.makhanabazar.com/blog">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Makhanabazar Blog | Bulk Makhana and Export Intelligence">
   <meta property="og:description" content="Professional export blog from Makhanabazar for international food buyers and wholesale partners.">
@@ -581,6 +587,34 @@
     "dateModified": "2026-02-26"
   }
   </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QVRX031YKP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QVRX031YKP');
+</script>
+<script src="/ga4-tracking.js"></script>
+<!-- Google tag (gtag.js) event - delayed navigation helper -->
+<script>
+  // Helper function to delay opening a URL until a gtag event is sent.
+  // Call it in response to an action that should navigate to a URL.
+  function gtagSendEvent(url) {
+    var callback = function () {
+      if (typeof url === 'string') {
+        window.location = url;
+      }
+    };
+    gtag('event', 'conversion_event_outbound_click_1', {
+      'event_callback': callback,
+      'event_timeout': 2000,
+      // <event_parameters>
+    });
+    return false;
+  }
+</script>
+
 </head>
 <body>
   <!-- Header -->
@@ -702,6 +736,22 @@
 </div>
       </article>
 
+      <!-- Latest Article Preview -->
+      <article class="article-card" style="margin-bottom:30px">
+        <img class="featured-image" src="/image/new9.jpg" alt="Export makhana to Saudi Arabia guide" loading="lazy">
+        <div class="article-inner">
+          <p class="article-meta">By Makhanabazar Editorial Team | Published June 24, 2026</p>
+          <h2 class="article-title" style="font-size:1.3rem"><a href="/makhana-export-to-saudi-arabia-guide.html" style="color:inherit;text-decoration:none">How to Export Makhana to Saudi Arabia: Complete 2026 Guide</a></h2>
+          <div class="article-body">
+            <p>Step-by-step guide covering SFDA regulations, halal certification, customs duties, and market opportunity for makhana exporters targeting Saudi Arabia.</p>
+          </div>
+          <div class="article-cta-block">
+            <a href="/makhana-export-to-saudi-arabia-guide.html" class="article-cta">Read Full Guide</a>
+            <a href="/import-makhana-query.html" class="article-cta secondary">Get Export Quote</a>
+          </div>
+        </div>
+      </article>
+
       <!-- Sidebar -->
       <aside class="sidebar" aria-label="Blog Sidebar">
         <div class="side-card">
@@ -716,12 +766,15 @@
             <li><a href="/bulk-makhana-supplier-india.html">Bulk Supply</a></li>
             <li><a href="/export-wholesale-makhana-india.html">Export Planning</a></li>
             <li><a href="/private-label-makhana-manufacturer.html">Private Label</a></li>
+            <li><a href="/makhana-export-trends-2026.html">Export Trends 2026</a></li>
           </ul>
         </div>
 
         <div class="side-card">
           <h4>Recent Posts</h4>
           <ul class="side-list">
+            <li><a href="/blog-mithila-makhana-global-superfood.html">Mithila Makhana Goes Global: Export Update 2026</a></li>
+            <li><a href="/makhana-export-trends-2026.html">Makhana Export Trends 2026: USA, UAE & Europe</a></li>
             <li><a href="/foxnut-manufacturer-india.html">Foxnut Manufacturer India Guide</a></li>
             <li><a href="/import-makhana-query.html">Import Query Checklist</a></li>
             <li><a href="/makhana-foxnut-supplier-usa.html">USA Buyer Sourcing Notes</a></li>
@@ -760,6 +813,21 @@
           <h5>Export Query Template for Food Importers</h5>
           <p>A practical format to submit clean procurement requirements quickly.</p>
           <a href="/import-makhana-query.html">Read Post</a>
+        
+        <article class="related-card">
+          <h5>Bulk Makhana Pricing in 2026</h5>
+          <p>Factors, grades and how buyers negotiate export rates from India.</p>
+          <a href="/blog-bulk-makhana-pricing.html">Read Post</a>
+        </article>
+        <article class="related-card">
+          <h5>Makhana Quality Certifications</h5>
+          <p>FSSAI, ISO, HACCP and organic — what each cert means for importers.</p>
+          <a href="/blog-makhana-quality-certifications.html">Read Post</a>
+        </article>
+        <article class="related-card">
+          <h5>Makhana Supplier Selection Checklist</h5>
+          <p>A practical vetting framework for choosing an Indian exporter.</p>
+          <a href="/blog-makhana-supplier-selection-checklist.html">Read Post</a>
         </article>
       </div>
 
@@ -874,6 +942,12 @@
 </footer>
   <script src="/whatsapp.js"></script>
   <script src="/scripts.js"></script>
+  <div id="makhanaginie-chatbot"></div>
+  <script src="/chatbot.js"></script>
+  <a href="mailto:enquiry@krishipurnaorganic.com?subject=Inquiry%20from%20the%20MakhanaBazar%20website&body=Hi!%20I%20am%20interested%20in%20your%20makhana%20%2F%20organic%20products.%20Please%20share%20pricing,%20MOQ%20and%20export%20details."
+    class="email-float-button" target="_blank" title="Email Us" aria-label="Email Us">
+   <img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Mail_%28iOS%29.svg" alt="Email Icon" loading="lazy" width="40" height="40">
+  </a>
 </body>
 </html>
 

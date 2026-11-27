@@ -28,6 +28,43 @@
     form.addEventListener("change", function () { updateConfigurator(form); });
   }
 
+  function bindConfigSubmit() {
+    var form = document.querySelector("[data-packaging-configurator]");
+    if (!form) return;
+    var btn = document.querySelector("[data-config-submit]");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var rfq = document.querySelector("[data-country-rfq]");
+      var status = document.querySelector("[data-config-status]");
+      if (rfq) {
+        var map = { packaging: "packaging", flavor: "flavor", moq: "moq", brand: "brand", label: "label" };
+        Object.keys(map).forEach(function (src) {
+          var s = form.querySelector("[name='" + src + "']");
+          var t = rfq.querySelector("[name='" + map[src] + "']");
+          if (!s || !t) return;
+          if (t.tagName === "SELECT") {
+            var opt = Array.prototype.find.call(t.options, function (o) {
+              return o.text.toLowerCase() === s.value.toLowerCase() || o.value.toLowerCase() === s.value.toLowerCase();
+            });
+            if (opt) t.value = opt.value;
+          } else {
+            t.value = s.value;
+          }
+        });
+        var req = rfq.querySelector("[name='requirement']");
+        if (req) {
+          var brand = form.querySelector("[name='brand']").value || "your brand";
+          req.value = "From configurator: " + form.querySelector("[name='packaging']").value + " / " +
+            form.querySelector("[name='flavor']").value + " / " + form.querySelector("[name='moq']").value + " / " +
+            form.querySelector("[name='label']").value + " for " + brand + ".";
+        }
+      }
+      if (status) status.textContent = "Added to the quote form below — just add your contact details and send.";
+      var rfqSection = document.getElementById("rfq");
+      if (rfqSection) rfqSection.scrollIntoView({ behavior: "smooth" });
+    });
+  }
+
   function bindRfq() {
     document.querySelectorAll("[data-country-rfq]").forEach(function (form) {
       form.addEventListener("submit", async function (event) {
@@ -44,9 +81,11 @@
           purpose: "Private Label Country Page RFQ",
           intent: "export",
           source: "Country Private Label Page",
+          incoterm: data.get("incoterm") || "",
           requirement: [
             "Company: " + (data.get("company") || ""),
             "Packaging: " + (data.get("packaging") || ""),
+            "Incoterm: " + (data.get("incoterm") || ""),
             "Requirement: " + (data.get("requirement") || "")
           ].join(" | ")
         };
@@ -106,6 +145,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     bindConfigurator();
+    bindConfigSubmit();
     bindRfq();
     bindAnimation();
   });

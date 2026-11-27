@@ -1,22 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<style>
+.email-float-button{position:fixed;bottom:94px;right:20px;z-index:10004;background:#fff;border-radius:50%;padding:8px;box-shadow:0 4px 12px rgba(0,0,0,.3);transition:transform .2s ease;line-height:0}
+.email-float-button img{width:40px;height:40px}
+.email-float-button:hover{transform:scale(1.1)}
+@media (max-width:768px){.email-float-button{bottom:86px;right:14px}}
+</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" sizes="32x32" href="/image/fevi.png">
   <link rel="shortcut icon" href="/image/fevi.png" type="image/png">
   <link rel="apple-touch-icon" href="/image/fevi.png">
-<title>Makhana Wholesale Dubai UAE | Halal Foxnut Supplier | Zero Duty FTA | MakhanaBazar</title>
-<meta name="description" content="Premium halal-certified makhana wholesale supplier for UAE, Dubai & GCC markets. Zero import duty under India-UAE FTA 2022. CIF Dubai port. Bulk foxnuts, lotus seeds for UAE distributors. MOQ 50kg.">
+<title>Makhana Wholesale Dubai UAE | Halal Foxnut Supplier | Zero Duty FTA</title>
+<meta name="description" content="Premium halal-certified makhana wholesale for UAE, Dubai & GCC. Zero import duty under India-UAE FTA. CIF Dubai port. MOQ 25kg.">
   <meta property="og:site_name" content="Makhanabazar">
   <meta name="theme-color" content="#f59e0b">
   <meta name="author" content="Krishipurna Organic Pvt. Ltd.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="keywords" content="makhana wholesale Dubai, halal foxnut exporter India UAE, makhana supplier UAE, foxnut wholesale Dubai, makhana CIF Dubai, bulk lotus seeds UAE, makhana GCC distributor, India UAE FTA makhana">
-<link rel="canonical" href="https://www.makhanabazar.com/makhana-wholesale-supplier-uae-dubai.html">
+<link rel="canonical" href="https://www.makhanabazar.com/makhana-wholesale-supplier-uae-dubai">
 <meta property="og:title" content="Makhana Wholesale Dubai UAE | Halal Foxnut Supplier | Zero Duty FTA">
 <meta property="og:description" content="Premium halal-certified makhana wholesale supplier for UAE, Dubai & GCC markets. Zero import duty under India-UAE FTA 2022. CIF Dubai port. Bulk foxnuts for UAE distributors. MOQ 50kg.">
-<meta property="og:url" content="https://www.makhanabazar.com/makhana-wholesale-supplier-uae-dubai.html">
+<meta property="og:url" content="https://www.makhanabazar.com/makhana-wholesale-supplier-uae-dubai">
 <meta property="og:image" content="https://www.makhanabazar.com/image/coverimage.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -124,7 +130,9 @@ nav { background: var(--desert); padding: 16px 48px; display: flex; align-items:
 
 /* HERO */
 .hero {
-  background: linear-gradient(150deg, var(--desert) 0%, #2C1E06 40%, #3D2A08 100%);
+  background:
+    linear-gradient(150deg, rgba(26,18,6,0.90) 0%, rgba(44,30,6,0.82) 40%, rgba(61,42,8,0.88) 100%),
+    url('/image/hero-2.png') center/cover no-repeat;
   padding: 80px 48px;
   position: relative;
   overflow: hidden;
@@ -241,6 +249,35 @@ footer { background: var(--desert); border-top: 1px solid rgba(255,255,255,0.08)
   /* Typography enhancements */
   body { font-size: 16px; line-height: 1.7; }
   p { font-size: 1rem; }
+
+/* SUPPLY / GRADES */
+.supply-bg { background: var(--cream); }
+.supply-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.supply-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 0 0 26px; overflow: hidden; transition: all 0.2s; }
+.supply-card:hover { border-color: var(--gold); box-shadow: 0 8px 28px rgba(212,160,23,0.18); transform: translateY(-3px); }
+.supply-img { width: 100%; height: 180px; object-fit: cover; display: block; }
+.supply-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--desert); margin: 20px 24px 10px; }
+.supply-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin: 0 24px; }
+.supply-tag { display: inline-block; margin: 14px 24px 0; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sand); background: var(--gold-pale); border: 1px solid var(--border); padding: 5px 12px; border-radius: 20px; }
+
+/* Market box image */
+.halal-box-img { width: 100%; height: 160px; object-fit: cover; border-radius: 12px; margin-bottom: 18px; display: block; }
+
+/* FAQ */
+.faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.faq-list details { background: var(--white); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.faq-list summary { cursor: pointer; padding: 18px 22px; font-weight: 700; color: var(--desert); font-size: 0.98rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: '+'; color: var(--gold); font-size: 1.4rem; font-weight: 700; }
+.faq-list details[open] summary::after { content: '\2212'; }
+.faq-list details p { padding: 0 22px 18px; color: var(--muted); font-size: 0.92rem; line-height: 1.8; }
+
+@media (max-width: 900px) {
+  .supply-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .supply-grid { grid-template-columns: 1fr; }
+}
 </style>
 
 <script type="application/ld+json">
@@ -272,11 +309,72 @@ footer { background: var(--desert); border-top: 1px solid rgba(255,255,255,0.08)
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "Makhana Wholesale Dubai UAE � Halal Foxnut Supplier",
+  "name": "Makhana Wholesale Dubai UAE — Halal Foxnut Supplier",
   "description": "Premium halal makhana wholesale supplier for UAE, Dubai and GCC. Zero import duty under India-UAE FTA 2022. CIF to Jebel Ali Port.",
   "url": "https://www.makhanabazar.com/makhana-wholesale-supplier-uae-dubai"
 }
 </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QVRX031YKP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QVRX031YKP');
+</script>
+<script src="/ga4-tracking.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Wholesale Makhana / Foxnuts for UAE and Dubai",
+  "description": "Premium halal-certified makhana wholesale supply for UAE, Dubai and GCC. Zero import duty under India-UAE CEPA. CIF to Jebel Ali Port. MOQ 50kg.",
+  "brand": { "@type": "Brand", "name": "Makhanabazar" },
+  "category": "FoodAndBeverage",
+  "countryOfOrigin": "IN",
+  "areaServed": ["AE","SA","QA","KW","BH","OM"],
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition",
+    "url": "https://www.makhanabazar.com/makhana-wholesale-supplier-uae-dubai"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"What is the MOQ for UAE wholesale makhana orders?","acceptedAnswer":{"@type":"Answer","text":"Standard wholesale MOQ is 50kg, with flexible trial quantities for new UAE distributors. Mixed grades and SKUs can be combined."}},
+    {"@type":"Question","name":"Do you ship directly to Jebel Ali Port, Dubai?","acceptedAnswer":{"@type":"Answer","text":"Yes. We arrange CIF shipments to Jebel Ali Port from JNPT Mumbai or Mundra, with transit of approximately 18-22 days, and can deliver to Abu Dhabi and Sharjah."}},
+    {"@type":"Question","name":"How does the India-UAE FTA reduce my cost?","acceptedAnswer":{"@type":"Answer","text":"Under the CEPA agreement, makhana carries 0% import duty into the UAE versus the previous ~5% MFN rate. We provide the APEDA Certificate of Origin so you can claim the exemption at customs."}},
+    {"@type":"Question","name":"Can you provide halal certification?","acceptedAnswer":{"@type":"Answer","text":"Makhana is naturally 100% plant-based and halal. For hypermarket and food-service buyers we can arrange formal halal certification through approved certifying bodies on request."}},
+    {"@type":"Question","name":"What documents are included with the shipment?","acceptedAnswer":{"@type":"Answer","text":"Each UAE shipment includes commercial invoice, packing list, APEDA certificate of origin, batch details, shelf-life declaration and any buyer-requested export documents."}},
+    {"@type":"Question","name":"Do you support private label for UAE brands?","acceptedAnswer":{"@type":"Answer","text":"Yes. We run a full private label and OEM program with retail pouch, carton, multilingual Arabic-English labelling and custom flavours for UAE supermarket and distributor brands."}}
+  ]
+}
+</script>
+<!-- Google tag (gtag.js) event - delayed navigation helper -->
+<script>
+  // Helper function to delay opening a URL until a gtag event is sent.
+  // Call it in response to an action that should navigate to a URL.
+  function gtagSendEvent(url) {
+    var callback = function () {
+      if (typeof url === 'string') {
+        window.location = url;
+      }
+    };
+    gtag('event', 'conversion_event_outbound_click_1', {
+      'event_callback': callback,
+      'event_timeout': 2000,
+      // <event_parameters>
+    });
+    return false;
+  }
+</script>
+
 </head>
 <body>
 
@@ -295,7 +393,7 @@ footer { background: var(--desert); border-top: 1px solid rgba(255,255,255,0.08)
     <a href="/makhana-wholesale-supplier-uae-dubai.html">UAE</a>
     <a href="/private-label-makhana-manufacturer.html">Private Label</a>
     <a href="#contact">Contact Us</a>
-    <a href="https://wa.me/9211959766" class="cta-btn">UAE Quote -></a>
+    <a href="https://wa.me/919211959766" class="cta-btn">UAE Quote -></a>
   </div>
   <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
   <label for="nav-toggle" class="hamburger" aria-label="Toggle menu"></label>
@@ -312,7 +410,7 @@ footer { background: var(--desert); border-top: 1px solid rgba(255,255,255,0.08)
     <a href="/makhana-wholesale-supplier-uae-dubai.html">UAE</a>
     <a href="/private-label-makhana-manufacturer.html">Private Label</a>
     <a href="#contact">Contact Us</a>
-    <a href="https://wa.me/9211959766" class="cta-btn">UAE Quote -></a>
+    <a href="https://wa.me/919211959766" class="cta-btn">UAE Quote -></a>
   </div>
   <label for="nav-toggle" class="nav-backdrop"></label>
 </nav>
@@ -322,16 +420,16 @@ footer { background: var(--desert); border-top: 1px solid rgba(255,255,255,0.08)
     <div>
       <div class="fta-badge">
         <div>
-          <div class="fta-badge-text">India-UAE FTA 2022 � ZERO Import Duty</div>
-          <div class="fta-badge-sub">Comprehensive Economic Partnership Agreement � in effect from May 2022</div>
+          <div class="fta-badge-text">India-UAE FTA 2022 — ZERO Import Duty</div>
+          <div class="fta-badge-sub">Comprehensive Economic Partnership Agreement — in effect from May 2022</div>
         </div>
       </div>
       <h1>Premium <em>Makhana</em> Wholesale<br>Supplier for UAE & Dubai</h1>
       <p class="hero-sub">
-        GI-certified Mithila Makhana � <strong>zero import duty</strong> into the UAE under the India-UAE CEPA. Halal product. CIF pricing to Jebel Ali Port (Dubai). Supply for UAE distributors, hypermarkets, re-exporters to the wider GCC region.
+        GI-certified Mithila Makhana — <strong>zero import duty</strong> into the UAE under the India-UAE CEPA. Halal product. CIF pricing to Jebel Ali Port (Dubai). Supply for UAE distributors, hypermarkets, re-exporters to the wider GCC region.
       </p>
       <div class="hero-btns">
-        <a href="https://wa.me/9211959766?text=Hi!%20I%20am%20a%20UAE%20buyer%20interested%20in%20wholesale%20makhana%20with%20zero%20duty." class="btn-gold">Request UAE Wholesale Quote</a>
+        <a href="https://wa.me/919211959766?text=Hi!%20I%20am%20a%20UAE%20buyer%20interested%20in%20wholesale%20makhana%20with%20zero%20duty." class="btn-gold">Request UAE Wholesale Quote</a>
         <a href="https://www.makhanabazar.com/#IncotermCalculator1" class="btn-outline">Calculate CIF to Dubai</a>
       </div>
     </div>
@@ -339,7 +437,7 @@ footer { background: var(--desert); border-top: 1px solid rgba(255,255,255,0.08)
       <div class="fta-box-title">India-UAE FTA Advantage</div>
       <div class="fta-item">
         <div class="fta-check">OK</div>
-        <div class="fta-item-text"><strong>0% Import Duty</strong> on makhana / foxnuts under the CEPA agreement � saves you 5�10% vs. non-FTA countries</div>
+        <div class="fta-item-text"><strong>0% Import Duty</strong> on makhana / foxnuts under the CEPA agreement — saves you 5—10% vs. non-FTA countries</div>
       </div>
       <div class="fta-item">
         <div class="fta-check">OK</div>
@@ -347,11 +445,11 @@ footer { background: var(--desert); border-top: 1px solid rgba(255,255,255,0.08)
       </div>
       <div class="fta-item">
         <div class="fta-check">OK</div>
-        <div class="fta-item-text"><strong>18�22 day transit</strong> from Indian port to Dubai (Jebel Ali). Regular sailings from JNPT (Mumbai) and Mundra</div>
+        <div class="fta-item-text"><strong>18—22 day transit</strong> from Indian port to Dubai (Jebel Ali). Regular sailings from JNPT (Mumbai) and Mundra</div>
       </div>
       <div class="fta-item">
         <div class="fta-check">OK</div>
-        <div class="fta-item-text"><strong>Re-export to GCC</strong> � Saudi Arabia, Kuwait, Oman, Qatar, Bahrain via UAE hub with no additional tariff disadvantage</div>
+        <div class="fta-item-text"><strong>Re-export to GCC</strong> — Saudi Arabia, Kuwait, Oman, Qatar, Bahrain via UAE hub with no additional tariff disadvantage</div>
       </div>
     </div>
   </div>
@@ -361,7 +459,7 @@ footer { background: var(--desert); border-top: 1px solid rgba(255,255,255,0.08)
 <div class="duty-bg">
   <div class="duty-inner">
     <div class="duty-left">
-      <h2>India�UAE CEPA: Your Competitive Advantage</h2>
+      <h2>India—UAE CEPA: Your Competitive Advantage</h2>
       <p>The Comprehensive Economic Partnership Agreement signed May 2022 gives UAE buyers a major cost advantage on Indian makhana vs. competitors importing from other origins. We provide all necessary documentation to claim your duty exemption at Jebel Ali Port.</p>
     </div>
     <div class="duty-right">
@@ -376,12 +474,12 @@ footer { background: var(--desert); border-top: 1px solid rgba(255,255,255,0.08)
   <div class="section-inner">
     <div class="eyebrow">GCC Regional Coverage</div>
     <h2 class="section-title">UAE as Your Makhana<br>Gateway to the Gulf</h2>
-    <p class="section-sub">Many of our UAE buyers use Dubai as a re-export hub to supply the wider GCC � the world's fastest-growing market for Indian health foods.</p>
+    <p class="section-sub">Many of our UAE buyers use Dubai as a re-export hub to supply the wider GCC — the world's fastest-growing market for Indian health foods.</p>
     <div class="gcc-grid">
       <div class="gcc-card">
         <div class="gcc-flag">UAE</div>
         <div class="gcc-country">United Arab Emirates</div>
-        <div class="gcc-note">Dubai & Abu Dhabi. Primary import point. Zero duty under FTA. Jebel Ali Port � largest port in the region. 18�22 day transit.</div>
+        <div class="gcc-note">Dubai & Abu Dhabi. Primary import point. Zero duty under FTA. Jebel Ali Port — largest port in the region. 18—22 day transit.</div>
       </div>
       <div class="gcc-card">
         <div class="gcc-flag">SA</div>
@@ -420,9 +518,9 @@ footer { background: var(--desert); border-top: 1px solid rgba(255,255,255,0.08)
         <div class="eyebrow">Halal Compliance</div>
         <h2>Naturally Halal.<br>100% Plant-Based.</h2>
         <p>Makhana (foxnut / lotus seeds) is a 100% plant-based, naturally halal agricultural product. As a seed of the Euryale Ferox plant, it contains no animal derivatives, no alcohol, and no non-halal additives in its natural form.</p>
-        <p>For UAE buyers requiring formal halal documentation � particularly for hypermarket or food service supply � we can arrange halal certification through approved certifying bodies on request.</p>
+        <p>For UAE buyers requiring formal halal documentation — particularly for hypermarket or food service supply — we can arrange halal certification through approved certifying bodies on request.</p>
         <ul class="halal-points">
-          <li>100% plant-based � seed of the Euryale Ferox (lotus plant)</li>
+          <li>100% plant-based — seed of the Euryale Ferox (lotus plant)</li>
           <li>No animal-derived ingredients or processing aids</li>
           <li>No alcohol used in processing or packaging</li>
           <li>Flavoured variants use halal-certified flavour compounds</li>
@@ -437,7 +535,7 @@ footer { background: var(--desert); border-top: 1px solid rgba(255,255,255,0.08)
           <div class="halal-fact-lbl">Import duty under India-UAE FTA (vs. 5% MFN rate previously)</div>
         </div>
         <div class="halal-fact">
-          <div class="halal-fact-num">18�22</div>
+          <div class="halal-fact-num">18—22</div>
           <div class="halal-fact-lbl">Days average transit from India to Jebel Ali Port, Dubai</div>
         </div>
         <div class="halal-fact">
@@ -446,13 +544,60 @@ footer { background: var(--desert); border-top: 1px solid rgba(255,255,255,0.08)
         </div>
         <div class="halal-fact">
           <div class="halal-fact-num">3.5M</div>
-          <div class="halal-fact-lbl">Indian expats in UAE � core makhana consumer base</div>
+          <div class="halal-fact-lbl">Indian expats in UAE — core makhana consumer base</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+
+<!-- WHAT WE SUPPLY -->
+<section class="section supply-bg" id="supply">
+  <div class="section-inner">
+    <div class="eyebrow">What We Supply</div>
+    <h2 class="section-title">Makhana Grades &amp; Products<br>for UAE Wholesale Buyers</h2>
+    <p class="section-sub">From raw export-grade foxnuts to retail-ready roasted and flavoured lines &mdash; choose the format that fits your UAE distribution channel.</p>
+    <div class="supply-grid">
+      <div class="supply-card">
+        <img class="supply-img" src="/image/mp112.jpg" alt="Plain raw makhana for UAE wholesale buyers" loading="lazy" width="320" height="180">
+        <h3>Plain / Raw Makhana</h3>
+        <p>Export-grade, sorted and graded foxnuts ready for repacking or further roasting &mdash; the base product for most UAE distributors.</p>
+        <span class="supply-tag">Bulk 25kg / 50kg</span>
+      </div>
+      <div class="supply-card">
+        <img class="supply-img" src="/image/gallery/cheese-min.png" alt="Roasted cheese flavoured makhana for UAE retail" loading="lazy" width="320" height="180">
+        <h3>Roasted Makhana</h3>
+        <p>Low-oil roasted foxnuts with crisp bite and controlled salt &mdash; a ready-to-shelf healthy snack for UAE retail.</p>
+        <span class="supply-tag">Retail &amp; Bulk</span>
+      </div>
+      <div class="supply-card">
+        <img class="supply-img" src="/image/gallery/Periperi-min.png" alt="Flavoured peri peri makhana for UAE" loading="lazy" width="320" height="180">
+        <h3>Flavoured Makhana</h3>
+        <p>Peri peri, cheese, pudina, tomato, caramel and custom blends adapted to Gulf taste preferences.</p>
+        <span class="supply-tag">Custom Flavours</span>
+      </div>
+      <div class="supply-card">
+        <img class="supply-img" src="/image/MakhanaInHand.jpeg" alt="Jumbo premium makhana grade for UAE" loading="lazy" width="320" height="180">
+        <h3>Jumbo Premium Grade</h3>
+        <p>Large calibrated foxnuts for premium pouches, gifting and luxury retail positioning in Dubai &amp; Abu Dhabi.</p>
+        <span class="supply-tag">Premium</span>
+      </div>
+      <div class="supply-card">
+        <img class="supply-img" src="/image/makhana3.jpg" alt="Organic-positioned makhana for UAE wellness brands" loading="lazy" width="320" height="180">
+        <h3>Organic-Positioned</h3>
+        <p>Organic-sourced batches for wellness and natural-food brands serving health-conscious UAE consumers.</p>
+        <span class="supply-tag">Wellness</span>
+      </div>
+      <div class="supply-card">
+        <img class="supply-img" src="/image/PowderMaterial.jpeg" alt="Makhana flour ingredient for UAE manufacturers" loading="lazy" width="320" height="180">
+        <h3>Makhana Flour</h3>
+        <p>Ingredient-grade makhana powder for bakeries, infant food and functional food manufacturers in the UAE.</p>
+        <span class="supply-tag">Ingredient</span>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- WHY MAKHANA FOR UAE -->
 <section class="section" id="why-makhana-uae">
@@ -471,6 +616,7 @@ footer { background: var(--desert); border-top: 1px solid rgba(255,255,255,0.08)
             </ul>
         </div>
         <div class="halal-box" style="background: var(--green);">
+            <img class="halal-box-img" src="/image/makhana4.jpg" alt="Healthy makhana snack market in the UAE" loading="lazy" width="320" height="160">
             <div class="halal-box-title">Tap into a Growing Market</div>
             <p style="color: white;">The health and wellness food market in the UAE is projected to grow significantly. Makhana offers a unique opportunity for distributors and retailers to capitalize on this trend with a product that is both healthy and in high demand.</p>
         </div>
@@ -503,11 +649,29 @@ footer { background: var(--desert); border-top: 1px solid rgba(255,255,255,0.08)
   </div>
 </section>
 
+<!-- FAQ -->
+<section class="section" id="faq" style="background: var(--gold-pale);">
+  <div class="section-inner">
+    <div class="eyebrow">UAE Buyer FAQ</div>
+    <h2 class="section-title">Common Questions from<br>UAE &amp; Dubai Importers</h2>
+    <div class="faq-list">
+      <details><summary>What is the MOQ for UAE wholesale makhana orders?</summary><p>Our standard wholesale MOQ is 50kg, with flexible trial quantities for new UAE distributors. Mixed grades and SKUs can be combined to reach container loads.</p></details>
+      <details><summary>Do you ship directly to Jebel Ali Port, Dubai?</summary><p>Yes. We arrange CIF shipments to Jebel Ali Port (Dubai) from JNPT (Mumbai) or Mundra, with transit of approximately 18-22 days. We can also deliver to Abu Dhabi and Sharjah.</p></details>
+      <details><summary>How does the India-UAE FTA reduce my cost?</summary><p>Under the CEPA agreement, makhana carries 0% import duty into the UAE versus the previous ~5% MFN rate. We provide the APEDA Certificate of Origin so you can claim the exemption at customs.</p></details>
+      <details><summary>Can you provide halal certification?</summary><p>Makhana is naturally 100% plant-based and halal. For hypermarket and food-service buyers we can arrange formal halal certification through approved certifying bodies on request.</p></details>
+      <details><summary>What documents are included with the shipment?</summary><p>Each UAE shipment includes commercial invoice, packing list, APEDA certificate of origin, batch details, shelf-life declaration and any buyer-requested export documents.</p></details>
+      <details><summary>Do you support private label for UAE brands?</summary><p>Yes. We run a full private label and OEM program &mdash; retail pouch, carton, multilingual Arabic-English labelling and custom flavours for UAE supermarket and distributor brands. See our UAE private label page.</p></details>
+    <details data-animate><summary>Is there zero import duty on makhana to the UAE?</summary><p>Yes. Under the India-UAE CEPA, Indian makhana qualifies for 0% customs duty on 80%+ of tariff lines when shipped with a valid Certificate of Origin. This gives UAE importers a strong landed-cost advantage.</p></details>
+<details data-animate><summary>Do you provide halal certification for UAE imports?</summary><p>Yes. We supply halal-certified, GI-tagged makhana and coordinate the documentation required under UAE Food Code 2.0 for importers and private label brands.</p></details>
+</div>
+  </div>
+</section>
+
 <section class="cta-bg">
-  <h2>Import Premium Makhana<br>to Dubai � Zero Duty, Full Support</h2>
+  <h2>Import Premium Makhana<br>to Dubai — Zero Duty, Full Support</h2>
   <p>Get a CIF price to Jebel Ali Port (Dubai) with all FTA documentation included. Our UAE specialist responds within 4 hours, Sunday to Thursday.</p>
   <div class="cta-b">
-    <a href="https://wa.me/9211959766?text=Hi!%20I%20am%20a%20UAE/Dubai%20buyer%20and%20want%20a%20makhana%20wholesale%20quote%20with%20FTA%20documentation." class="btn-gold">WhatsApp UAE Export Team</a>
+    <a href="https://wa.me/919211959766?text=Hi!%20I%20am%20a%20UAE/Dubai%20buyer%20and%20want%20a%20makhana%20wholesale%20quote%20with%20FTA%20documentation." class="btn-gold">WhatsApp UAE Export Team</a>
     <a href="https://www.makhanabazar.com/#IncotermCalculator1" class="btn-outline" style="color:rgba(255,255,255,0.8);border-color:rgba(255,255,255,0.25)">Calculate CIF Dubai Price</a>
   </div>
 </section>
@@ -535,7 +699,7 @@ footer { background: var(--desert); border-top: 1px solid rgba(255,255,255,0.08)
     <a href="/makhana-wholesale-supplier-uae-dubai.html">UAE</a>
     <a href="/private-label-makhana-manufacturer.html">Private Label</a>
     <a href="#contact">Contact Us</a>  </div>
-  <div class="fr">� 2025 Krishipurna Organic Pvt. Ltd. | +91 92119 59766 | info@makhanabazar.com</div>
+  <div class="fr">© 2025 Krishipurna Organic Pvt. Ltd. | +91 92119 59766 | info@makhanabazar.com</div>
 <!-- Footer page index -->
   <div class="site-footer-index" aria-label="Makhanabazar page index" style="display:none;">
     <div>
@@ -601,6 +765,12 @@ footer { background: var(--desert); border-top: 1px solid rgba(255,255,255,0.08)
 
   <script src="/whatsapp.js"></script>
   <script src="/scripts.js"></script>
+  <div id="makhanaginie-chatbot"></div>
+  <script src="/chatbot.js"></script>
+  <a href="mailto:enquiry@krishipurnaorganic.com?subject=Inquiry%20from%20the%20MakhanaBazar%20website&body=Hi!%20I%20am%20interested%20in%20your%20makhana%20%2F%20organic%20products.%20Please%20share%20pricing,%20MOQ%20and%20export%20details."
+    class="email-float-button" target="_blank" title="Email Us" aria-label="Email Us">
+   <img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Mail_%28iOS%29.svg" alt="Email Icon" loading="lazy" width="40" height="40">
+  </a>
 </body>
 </html>
 

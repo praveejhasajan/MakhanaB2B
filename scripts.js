@@ -299,7 +299,7 @@ async function submitLeadForm(form, sourceOverride) {
           (payload.quantity || "Not specified") +
           "."
       );
-      window.open(`https://wa.me/919591533598?text=${message}`, "_blank");
+      window.open(`https://wa.me/919211959766?text=${message}`, "_blank");
     }
     return true;
   } catch (error) {
@@ -309,88 +309,6 @@ async function submitLeadForm(form, sourceOverride) {
       status.dataset.state = "error";
     }
     return false;
-  }
-}
-
-function initExitIntentPopup() {
-  if (document.getElementById("croExitPopup")) return;
-  if (location.pathname.includes("chatbot")) return;
-
-  const popup = document.createElement("div");
-  popup.id = "croExitPopup";
-  popup.className = "cro-exit-popup";
-  popup.setAttribute("aria-hidden", "true");
-  popup.innerHTML = `
-    <div class="cro-exit-card" role="dialog" aria-modal="true" aria-labelledby="croExitTitle">
-      <button class="cro-exit-close" type="button" aria-label="Close popup">×</button>
-      <span class="cro-exit-badge">Export Pricing PDF</span>
-      <h2 id="croExitTitle">Get Makhana Export Price List PDF</h2>
-      <p>Share your requirement to get the PDF + best quote in minutes.</p>
-      <form class="cro-lead-form" data-source="exit-popup" data-success-whatsapp="true">
-        <div class="cro-form-grid">
-          <label>
-            <span>Name</span>
-            <input name="name" type="text" placeholder="Your name" autocomplete="name">
-          </label>
-          <label>
-            <span>Phone *</span>
-            <input name="phone" type="tel" placeholder="10-digit mobile" required inputmode="numeric" pattern="\\d{10}">
-          </label>
-          <label>
-            <span>Requirement</span>
-            <select name="requirement">
-              <option value="Export Inquiry">Export Inquiry</option>
-              <option value="Bulk Order">Bulk Order</option>
-              <option value="Retail Purchase">Retail Purchase</option>
-              <option value="Price Inquiry">Price Inquiry</option>
-            </select>
-          </label>
-          <label>
-            <span>Quantity</span>
-            <input name="quantity" type="text" placeholder="Ex: 25kg / 100kg">
-          </label>
-        </div>
-        <label>
-          <span>Location</span>
-          <input name="location" type="text" placeholder="City / Country">
-        </label>
-        <button type="submit" class="cro-primary-btn">Get PDF on WhatsApp</button>
-        <p class="cro-form-note">Stock fast moving hai. Direct farmer sourcing from Bihar.</p>
-        <div class="cro-form-status" role="status" aria-live="polite"></div>
-      </form>
-    </div>
-  `;
-  document.body.appendChild(popup);
-
-  const closeBtn = popup.querySelector(".cro-exit-close");
-  closeBtn.addEventListener("click", () => closeExitPopup());
-  popup.addEventListener("click", (event) => {
-    if (event.target === popup) closeExitPopup();
-  });
-
-  function closeExitPopup() {
-    popup.classList.remove("active");
-    popup.setAttribute("aria-hidden", "true");
-    localStorage.setItem("mbz_exit_popup_seen", String(Date.now()));
-  }
-
-  function openExitPopup() {
-    if (popup.classList.contains("active")) return;
-    popup.classList.add("active");
-    popup.setAttribute("aria-hidden", "false");
-  }
-
-  const seen = Number(localStorage.getItem("mbz_exit_popup_seen") || 0);
-  const dayMs = 24 * 60 * 60 * 1000;
-  const shouldShow = Date.now() - seen > dayMs;
-
-  if (shouldShow) {
-    document.addEventListener("mouseleave", (event) => {
-      if (event.clientY <= 0) openExitPopup();
-    });
-    setTimeout(() => {
-      if (window.innerWidth < 900) openExitPopup();
-    }, 32000);
   }
 }
 
@@ -457,29 +375,24 @@ function initCtaStrip() {
       <p>Get fast export pricing, MOQ details, and shipment support.</p>
     </div>
     <div class="cro-cta-actions">
-      <button class="cro-secondary-btn" type="button" data-open-exit>Get Price List</button>
-      <a class="cro-primary-btn" href="https://wa.me/919591533598?text=I%20want%20bulk%20makhana%20pricing%20and%20MOQ.">WhatsApp Now</a>
+      <a class="cro-primary-btn" href="https://wa.me/919211959766?text=I%20want%20bulk%20makhana%20pricing%20and%20MOQ.">WhatsApp Now</a>
       <a class="cro-secondary-btn" href="/import-makhana-query">Submit Inquiry</a>
     </div>
   `;
   document.body.appendChild(strip);
-
-  strip.querySelectorAll("[data-open-exit]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const popup = document.getElementById("croExitPopup");
-      if (popup) {
-        popup.classList.add("active");
-        popup.setAttribute("aria-hidden", "false");
-      }
-    });
-  });
 }
 
 function initStickyWhatsapp() {
+  // Don't inject the global floating WhatsApp if the page already has its own
+  // bottom CTA (country pages' .mobile-sticky-cta, blog pages' .blog-cta) or a
+  // chat launcher — injecting on top of those causes overlapping buttons on mobile.
   if (document.querySelector(".sticky-whatsapp") || document.querySelector(".whatsapp-float-button") || document.querySelector(".whatsapp-button")) return;
+  if (document.querySelector(".blog-cta")) return;
+  if (document.querySelector(".mobile-sticky-cta")) return;
+  if (location.pathname.includes("chatbot")) return;
   const link = document.createElement("a");
   link.className = "sticky-whatsapp";
-  link.href = "https://wa.me/919591533598?text=Hi%20Makhanabazar%20team,%20I%20want%20makhana%20pricing.";
+  link.href = "https://wa.me/919211959766?text=Hi%20Makhanabazar%20team,%20I%20want%20makhana%20pricing.";
   link.target = "_blank";
   link.rel = "noopener";
   link.setAttribute("aria-label", "Chat on WhatsApp");
@@ -491,7 +404,7 @@ function initStickyWhatsapp() {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-  ensureCroStyles();
+  if (typeof ensureCroStyles === "function") ensureCroStyles(); // guard: fn is not defined anywhere; calling it threw and blocked all later init
   initNavDropdowns();
   makhanaRain();
 
@@ -502,7 +415,6 @@ document.addEventListener("DOMContentLoaded", function () {
     submitLeadForm(form);
   });
 
-  initExitIntentPopup();
   initInlineBlogForms();
   initCtaStrip();
   initStickyWhatsapp();

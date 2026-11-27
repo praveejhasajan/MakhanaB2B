@@ -1,7 +1,7 @@
 (function () {
   window.MKChatLoaded = true;
   const STORAGE_KEY = 'makhanaginie_chat_v1';
-  const WHATSAPP_URL = 'https://wa.me/919591533598?text=I%20want%20to%20order%20makhana';
+  const WHATSAPP_URL = 'https://wa.me/919211959766?text=I%20want%20to%20order%20makhana';
   const AUTO_MESSAGE = 'Hi, looking for best quality Makhana?';
   const BLOCKING_EXTENSION_SELECTOR = '#blackbox-toggle, button#blackbox-toggle, img[src^="chrome-extension://mcgbeeipkmelnpldkobichboakdfaeon/"]';
 

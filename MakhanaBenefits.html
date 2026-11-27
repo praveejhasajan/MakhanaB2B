@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#f59e0b">
   <meta name="author" content="Krishipurna Organic Pvt. Ltd.">
   <meta name="robots" content="index,follow,max-image-preview:large">
-  <link rel="canonical" href="https://www.makhanabazar.com/MakhanaBenefits.html">
+  <link rel="canonical" href="https://www.makhanabazar.com/MakhanaBenefits">
   <meta property="og:title" content="Health Benefits of Makhana | Makhanabazar Blog">
   <meta property="og:description" content="Understand why makhana is considered a premium healthy snack in modern diets.">
   <meta property="og:type" content="article">
@@ -27,14 +27,14 @@
 
 <script type="application/ld+json">
 {
-  \"@context\": \"https://schema.org\",
-  \"@type\": \"Article\",
-  \"headline\": \"Health Benefits of Makhana | Makhanabazar Blog\",
-  \"description\": \"Discover evidence-backed health benefits of makhana including weight management support, heart wellness, digestive comfort, and smart snacking nutrition.\",
-  \"mainEntityOfPage\": \"https://www.makhanabazar.com/MakhanaBenefits\",
-  \"author\": { \"@type\": \"Organization\", \"name\": \"Makhanabazar Editorial Team\" },
-  \"publisher\": { \"@type\": \"Organization\", \"name\": \"Makhanabazar\", \"logo\": { \"@type\": \"ImageObject\", \"url\": \"https://www.makhanabazar.com/image/fevi.png\" } },
-  \"image\": \"https://www.makhanabazar.com/image/coverimage.jpg\"
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Health Benefits of Makhana | Makhanabazar Blog",
+  "description": "Discover evidence-backed health benefits of makhana including weight management support, heart wellness, digestive comfort, and smart snacking nutrition.",
+  "mainEntityOfPage": "https://www.makhanabazar.com/MakhanaBenefits",
+  "author": { "@type": "Organization", "name": "Makhanabazar Editorial Team" },
+  "publisher": { "@type": "Organization", "name": "Makhanabazar", "logo": { "@type": "ImageObject", "url": "https://www.makhanabazar.com/image/fevi.png" } },
+  "image": "https://www.makhanabazar.com/image/coverimage.jpg"
 }
 </script>
 <script type="application/ld+json">
@@ -62,6 +62,34 @@
   }
 }
 </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QVRX031YKP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QVRX031YKP');
+</script>
+<script src="/ga4-tracking.js"></script>
+<!-- Google tag (gtag.js) event - delayed navigation helper -->
+<script>
+  // Helper function to delay opening a URL until a gtag event is sent.
+  // Call it in response to an action that should navigate to a URL.
+  function gtagSendEvent(url) {
+    var callback = function () {
+      if (typeof url === 'string') {
+        window.location = url;
+      }
+    };
+    gtag('event', 'conversion_event_outbound_click_1', {
+      'event_callback': callback,
+      'event_timeout': 2000,
+      // <event_parameters>
+    });
+    return false;
+  }
+</script>
+
 </head>
 <body>
   <header>
@@ -309,6 +337,12 @@
   </script>
   <script src="/whatsapp.js"></script>
   <script src="/scripts.js"></script>
+  <div id="makhanaginie-chatbot"></div>
+  <script src="/chatbot.js"></script>
+  <a href="mailto:enquiry@krishipurnaorganic.com?subject=Inquiry%20from%20the%20MakhanaBazar%20website&body=Hi!%20I%20am%20interested%20in%20your%20makhana%20%2F%20organic%20products.%20Please%20share%20pricing,%20MOQ%20and%20export%20details."
+    class="email-float-button" target="_blank" title="Email Us" aria-label="Email Us">
+   <img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Mail_%28iOS%29.svg" alt="Email Icon" loading="lazy" width="40" height="40">
+  </a>
 </body>
 </html>
 
