@@ -794,7 +794,7 @@ const coreSitemapEntries = [
   ["https://www.makhanabazar.com/bulk-makhana-supplier-india.html", "2026-05-20", "monthly", "0.75"],
   ["https://www.makhanabazar.com/foxnut-manufacturer-india.html", "2026-05-20", "monthly", "0.75"],
   ["https://www.makhanabazar.com/makhana-manufacturer-in-bihar.html", "2026-05-20", "monthly", "0.75"],
-  ["https://www.makhanabazar.com/blog.html", "2026-05-19", "weekly", "0.7"],
+  ["https://www.makhanabazar.com/blog", "2026-05-19", "weekly", "0.7"],
   ["https://www.makhanabazar.com/faq.html", "2026-05-20", "monthly", "0.65"],
   ["https://www.makhanabazar.com/TermCalculator.html", "2026-05-19", "monthly", "0.65"],
   ["https://www.makhanabazar.com/MakhanaBenefit.html", "2026-05-19", "monthly", "0.6"],
